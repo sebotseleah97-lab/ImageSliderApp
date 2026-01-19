@@ -1,0 +1,6 @@
+﻿namespace ImageSliderApp.wwwroot.images
+{
+    public class image2
+    {
+    }
+}

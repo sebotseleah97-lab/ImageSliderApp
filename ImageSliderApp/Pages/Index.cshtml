@@ -1,0 +1,39 @@
+﻿@page
+@model ImageSliderApp.Pages.IndexModel
+@{
+    ViewData["Title"] = "Image Slider";
+}
+
+<div class="slider">
+    @for (int i = 0; i < Model.Images.Count; i++)
+    {
+        <img src="~/images/@Model.Images[i]" class="@(i == 0 ? "active" : "")" />
+    }
+
+    <button class="prev" onclick="prevSlide()">&#10094;</button>
+    <button class="next" onclick="nextSlide()">&#10095;</button>
+</div>
+
+@section Scripts {
+    <script>
+        let slides = document.querySelectorAll('.slider img');
+        let current = 0;
+
+        function showSlide(index) {
+            slides.forEach((s, i) => s.classList.remove('active'));
+            slides[index].classList.add('active');
+        }
+
+        function nextSlide() {
+            current = (current + 1) % slides.length;
+            showSlide(current);
+        }
+
+        function prevSlide() {
+            current = (current - 1 + slides.length) % slides.length;
+            showSlide(current);
+        }
+
+        setInterval(nextSlide, 5000); // auto slide
+    </script>
+}
